@@ -10,7 +10,7 @@ Bronze landing and silver conformance must be idempotent, unit-testable, and met
 
 ## Decision
 
-Use **Python/Spark notebooks** (and shared `src/platform` library) for bronze→silver→gold. Pipelines orchestrate notebooks. Dataflows Gen2 are out of scope for critical path.
+Use **Python/Spark notebooks** (and shared `src/sap` library) for bronze→silver→gold. Pipelines orchestrate notebooks. Dataflows Gen2 are out of scope for critical path.
 
 ## Alternatives considered
 

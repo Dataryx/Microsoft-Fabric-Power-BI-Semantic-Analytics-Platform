@@ -1,0 +1,101 @@
+# Metadata-driven source registry. Adding a source = new entry + contract + quality rules.
+# No new pipeline code required.
+
+sources:
+  - source_id: pos_order_lines
+    source_system: pos
+    object_name: order_lines
+    description: Point-of-sale order line exports
+    load_type: incremental
+    format: csv
+    path_glob: "pos/order_lines_*.csv"
+    key_columns: [order_id, line_number]
+    watermark_column: updated_at_utc
+    expected_schema: contracts/pos_order_lines.json
+    sla_freshness_hours: 2
+    owner: platform-data-eng
+    enabled: true
+
+  - source_id: erp_inventory
+    source_system: erp
+    object_name: inventory_snapshot
+    description: Daily on-hand inventory by store and SKU
+    load_type: full
+    format: csv
+    path_glob: "erp/inventory_*.csv"
+    key_columns: [store_id, sku, snapshot_date]
+    watermark_column: snapshot_date
+    expected_schema: contracts/erp_inventory.json
+    sla_freshness_hours: 26
+    owner: platform-data-eng
+    enabled: true
+
+  - source_id: crm_customers
+    source_system: crm
+    object_name: customers
+    description: Customer master with PII
+    load_type: incremental
+    format: csv
+    path_glob: "crm/customers_*.csv"
+    key_columns: [customer_id]
+    watermark_column: updated_at_utc
+    expected_schema: contracts/crm_customers.json
+    sla_freshness_hours: 24
+    owner: platform-data-eng
+    enabled: true
+
+  - source_id: ref_products
+    source_system: erp
+    object_name: products
+    description: Product master
+    load_type: full
+    format: csv
+    path_glob: "erp/products_*.csv"
+    key_columns: [sku]
+    watermark_column: updated_at_utc
+    expected_schema: contracts/ref_products.json
+    sla_freshness_hours: 26
+    owner: platform-data-eng
+    enabled: true
+
+  - source_id: ref_stores
+    source_system: erp
+    object_name: stores
+    description: Store master
+    load_type: full
+    format: csv
+    path_glob: "erp/stores_*.csv"
+    key_columns: [store_id]
+    watermark_column: updated_at_utc
+    expected_schema: contracts/ref_stores.json
+    sla_freshness_hours: 26
+    owner: platform-data-eng
+    enabled: true
+
+  - source_id: ref_promotions
+    source_system: mkt
+    object_name: promotions
+    description: Promotion calendar
+    load_type: full
+    format: csv
+    path_glob: "mkt/promotions_*.csv"
+    key_columns: [promotion_id]
+    watermark_column: updated_at_utc
+    expected_schema: contracts/ref_promotions.json
+    sla_freshness_hours: 26
+    owner: platform-data-eng
+    enabled: true
+
+  - source_id: ref_fx_rates
+    source_system: treasury
+    object_name: fx_rates
+    description: Daily FX rates to USD
+    load_type: incremental
+    format: csv
+    path_glob: "treasury/fx_rates_*.csv"
+    key_columns: [rate_date, from_currency]
+    watermark_column: rate_date
+    expected_schema: contracts/ref_fx_rates.json
+    sla_freshness_hours: 26
+    owner: platform-data-eng
+    enabled: true

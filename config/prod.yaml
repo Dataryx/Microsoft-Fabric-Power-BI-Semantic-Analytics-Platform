@@ -1,0 +1,66 @@
+environment: prod
+fabric_mode: live
+
+workspace:
+  id: "${FABRIC_WORKSPACE_ID_PROD}"
+  name: sap-retail-prod
+
+lakehouse:
+  name: lh_retail_prod
+  schemas:
+    - bronze
+    - silver
+    - gold
+    - ctl
+    - qa
+    - support
+    - ops
+
+paths:
+  local_root: .local
+  lakehouse_root: .local/lakehouse
+  duckdb_path: .local/platform.duckdb
+  datasets: datasets/synthetic
+  quality_artifacts: .local/artifacts/quality
+
+sources:
+  registry: config/source_registry.yaml
+
+refresh:
+  incremental_cron_utc: "0 * * * *"
+  daily_full_cron_utc: "0 2 * * *"
+  business_hours_utc: ["08:00", "18:00"]
+  freshness_slo_hours: 2
+
+quality:
+  warning_streak_escalation: 3
+  quarantine_aging_days: 7
+  circuit_breaker_threshold: 3
+  published_sla:
+    completeness_pct: 99.5
+    freshness_hours: 2
+    reconciliation_variance_pct: 0.1
+
+notifications:
+  teams_webhook_ref: "kv:teams-webhook-prod"
+  email_distro_ref: "kv:ops-email-prod"
+  resolution_rate_warn_pct: 96
+  resolution_rate_commit_pct: 95
+
+support:
+  problem_recurrence_threshold: 3
+  problem_recurrence_window_days: 30
+  auto_escalate_at_budget_pct: [50, 80]
+
+performance:
+  p95_page_render_ms: 3000
+  max_visual_query_ms: 5000
+
+security:
+  rls_mode: region_role
+  ols_restricted_measures:
+    - "Cost Amount"
+    - "Margin Amount"
+
+git:
+  record_sha: true

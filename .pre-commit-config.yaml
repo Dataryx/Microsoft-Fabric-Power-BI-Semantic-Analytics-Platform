@@ -1,0 +1,19 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.4
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: validate-quality-catalog
+        name: validate quality rule catalog
+        entry: python -m quality.engine.validate_catalog
+        language: system
+        pass_filenames: false
+      - id: unit-smoke
+        name: unit test smoke
+        entry: python -m pytest tests/unit -q
+        language: system
+        pass_filenames: false

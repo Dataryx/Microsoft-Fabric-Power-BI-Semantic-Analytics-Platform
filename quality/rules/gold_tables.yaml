@@ -1,0 +1,129 @@
+rules:
+  - rule_id: GD_FACT_COMP_001
+    table: gold.fact_sales
+    rule_type: completeness
+    severity: blocking
+    columns: [sales_key, store_key, product_key, order_date_key, quantity, net_amount_usd]
+    threshold: 1.0
+    owner: platform-data-eng
+    rationale: Gold facts must be fully keyed
+    runbook: docs/runbooks/RB-COMP-001.md
+
+  - rule_id: GD_FACT_UNIQ_001
+    table: gold.fact_sales
+    rule_type: uniqueness
+    severity: blocking
+    columns: [sales_key]
+    owner: platform-data-eng
+    rationale: Surrogate key uniqueness
+    runbook: docs/runbooks/RB-UNIQ-001.md
+
+  - rule_id: GD_FACT_RI_STORE_001
+    table: gold.fact_sales
+    rule_type: referential_integrity
+    severity: blocking
+    columns: [store_key]
+    parent_table: gold.dim_store
+    parent_key: store_key
+    owner: platform-data-eng
+    rationale: Fact store keys resolve
+    runbook: docs/runbooks/RB-RI-001.md
+
+  - rule_id: GD_FACT_RI_PROD_001
+    table: gold.fact_sales
+    rule_type: referential_integrity
+    severity: blocking
+    columns: [product_key]
+    parent_table: gold.dim_product
+    parent_key: product_key
+    owner: platform-data-eng
+    rationale: Fact product keys resolve
+    runbook: docs/runbooks/RB-RI-001.md
+
+  - rule_id: GD_FACT_FRESH_001
+    table: gold.fact_sales
+    rule_type: volume_variance
+    severity: blocking
+    min_rows: 1
+    max_rows: 5000000
+    owner: platform-data-eng
+    rationale: Gold fact non-empty
+    runbook: docs/runbooks/RB-VOL-001.md
+
+  - rule_id: GD_FACT_SCHEMA_001
+    table: gold.fact_sales
+    rule_type: schema_conformance
+    severity: blocking
+    expected_columns:
+      - sales_key
+      - store_key
+      - product_key
+      - order_date_key
+      - quantity
+      - net_amount_usd
+      - margin_amount_usd
+    owner: platform-data-eng
+    rationale: Gold fact contract
+    runbook: docs/runbooks/RB-SCHEMA-001.md
+
+  - rule_id: GD_FACT_RECON_001
+    table: gold.fact_sales
+    rule_type: reconciliation
+    severity: warning
+    metric: row_count
+    control_file: datasets/synthetic/control_totals.json
+    threshold: 0.1
+    owner: platform-data-eng
+    rationale: Gold vs source control totals
+    runbook: docs/runbooks/RB-RECON-001.md
+
+  - rule_id: GD_DIM_STORE_UNIQ_001
+    table: gold.dim_store
+    rule_type: uniqueness
+    severity: blocking
+    columns: [store_key]
+    owner: platform-data-eng
+    rationale: Dimension keys unique
+    runbook: docs/runbooks/RB-UNIQ-001.md
+
+  - rule_id: GD_DIM_PROD_UNIQ_001
+    table: gold.dim_product
+    rule_type: uniqueness
+    severity: blocking
+    columns: [product_key]
+    owner: platform-data-eng
+    rationale: Dimension keys unique
+    runbook: docs/runbooks/RB-UNIQ-001.md
+
+  - rule_id: GD_DIM_CUST_UNIQ_001
+    table: gold.dim_customer
+    rule_type: uniqueness
+    severity: blocking
+    columns: [customer_key]
+    owner: platform-data-eng
+    rationale: Dimension keys unique
+    runbook: docs/runbooks/RB-UNIQ-001.md
+
+  - rule_id: GD_DIM_DATE_VOL_001
+    table: gold.dim_date
+    rule_type: volume_variance
+    severity: blocking
+    min_rows: 365
+    max_rows: 10000
+    owner: platform-data-eng
+    rationale: Date dimension seeded
+    runbook: docs/runbooks/RB-VOL-001.md
+
+  - rule_id: GD_INV_SCHEMA_001
+    table: gold.fact_inventory_snapshot
+    rule_type: schema_conformance
+    severity: blocking
+    expected_columns:
+      - inventory_key
+      - store_key
+      - product_key
+      - snapshot_date_key
+      - quantity_on_hand
+    owner: platform-data-eng
+    rationale: Inventory fact contract
+    runbook: docs/runbooks/RB-SCHEMA-001.md

@@ -36,7 +36,7 @@ class RunContext:
             """
             UPDATE ctl.etl_run
             SET status = ?, ended_at_utc = ?,
-                duration_ms = DATEDIFF('millisecond', started_at_utc, ?)
+                duration_ms = date_diff('millisecond', started_at_utc, ?)
             WHERE run_id = ?
             """,
             [status, utc_now(), utc_now(), self.run_id],
@@ -69,7 +69,7 @@ class RunContext:
             UPDATE ctl.etl_run_step
             SET status = ?, ended_at_utc = ?, rows_read = ?, rows_written = ?,
                 rows_rejected = ?, message = ?,
-                duration_ms = DATEDIFF('millisecond', started_at_utc, ?)
+                duration_ms = date_diff('millisecond', started_at_utc, ?)
             WHERE step_id = ?
             """,
             [

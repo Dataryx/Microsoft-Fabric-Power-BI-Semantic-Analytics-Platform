@@ -1,0 +1,21 @@
+{
+  "name": "pl_medallion_daily",
+  "description": "Metadata-driven medallion orchestration with quality gates",
+  "concurrency": 1,
+  "timeout_minutes": 120,
+  "retry": {
+    "max_attempts": 3,
+    "backoff_seconds": 30,
+    "jitter_seconds": 10,
+    "retry_on": ["transient"]
+  },
+  "activities": [
+    {"name": "bronze_ingest", "type": "notebook", "path": "fabric/notebooks/nb_bronze_ingest.py", "depends_on": []},
+    {"name": "gate_bronze_silver", "type": "gate", "gate": "bronze_to_silver", "depends_on": ["bronze_ingest"]},
+    {"name": "silver_conform", "type": "notebook", "path": "fabric/notebooks/nb_silver_conform.py", "depends_on": ["gate_bronze_silver"]},
+    {"name": "gate_silver_gold", "type": "gate", "gate": "silver_to_gold", "depends_on": ["silver_conform"]},
+    {"name": "gold_curate", "type": "notebook", "path": "fabric/notebooks/nb_gold_curate.py", "depends_on": ["gate_silver_gold"]},
+    {"name": "gate_gold_semantic", "type": "gate", "gate": "gold_to_semantic", "depends_on": ["gold_curate"]},
+    {"name": "semantic_frame", "type": "notebook", "path": "fabric/notebooks/nb_semantic_frame.py", "depends_on": ["gate_gold_semantic"]}
+  ]
+}

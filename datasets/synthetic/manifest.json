@@ -1,0 +1,8 @@
+{
+  "seed": 42,
+  "start": "2024-06-01",
+  "days": 3,
+  "lines_per_day": 50,
+  "inject_defects": false,
+  "order_lines": 150
+}

@@ -1,0 +1,155 @@
+rules:
+  - rule_id: SL_SALES_COMP_001
+    table: silver.sales
+    rule_type: completeness
+    severity: blocking
+    columns: [order_id, line_number, store_nk, product_nk, quantity, net_amount_usd]
+    threshold: 0.995
+    owner: platform-data-eng
+    rationale: Required sales attributes must be present
+    runbook: docs/runbooks/RB-COMP-001.md
+
+  - rule_id: SL_SALES_UNIQ_001
+    table: silver.sales
+    rule_type: uniqueness
+    severity: blocking
+    columns: [order_id, line_number]
+    owner: platform-data-eng
+    rationale: Business key uniqueness after conformance
+    runbook: docs/runbooks/RB-UNIQ-001.md
+
+  - rule_id: SL_SALES_RI_STORE_001
+    table: silver.sales
+    rule_type: referential_integrity
+    severity: blocking
+    columns: [store_nk]
+    parent_table: silver.store
+    parent_key: store_nk
+    owner: platform-data-eng
+    rationale: Every sale must resolve to a store
+    runbook: docs/runbooks/RB-RI-001.md
+
+  - rule_id: SL_SALES_RI_PROD_001
+    table: silver.sales
+    rule_type: referential_integrity
+    severity: blocking
+    columns: [product_nk]
+    parent_table: silver.product
+    parent_key: product_nk
+    owner: platform-data-eng
+    rationale: Every sale must resolve to a product
+    runbook: docs/runbooks/RB-RI-001.md
+
+  - rule_id: SL_SALES_DOMAIN_001
+    table: silver.sales
+    rule_type: domain
+    severity: warning
+    columns: [channel_code]
+    allowed_values: [POS, WEB, MOBILE, MARKETPLACE]
+    owner: platform-data-eng
+    rationale: Known sales channels only
+    runbook: docs/runbooks/RB-DOMAIN-001.md
+
+  - rule_id: SL_SALES_RANGE_001
+    table: silver.sales
+    rule_type: range
+    severity: blocking
+    columns: [quantity]
+    min: 1
+    max: 10000
+    owner: platform-data-eng
+    rationale: Quantity must be positive and plausible
+    runbook: docs/runbooks/RB-RANGE-001.md
+
+  - rule_id: SL_SALES_BIZ_001
+    table: silver.sales
+    rule_type: business_rule
+    severity: blocking
+    expression: net_equals_gross_minus_discount
+    owner: platform-data-eng
+    rationale: net_amount_usd = gross_amount_usd - discount_amount_usd
+    runbook: docs/runbooks/RB-BIZ-001.md
+
+  - rule_id: SL_SALES_BIZ_002
+    table: silver.sales
+    rule_type: business_rule
+    severity: warning
+    expression: order_date_le_ship_date
+    owner: platform-data-eng
+    rationale: Ship date should not precede order date
+    runbook: docs/runbooks/RB-BIZ-002.md
+
+  - rule_id: SL_SALES_RECON_001
+    table: silver.sales
+    rule_type: reconciliation
+    severity: blocking
+    metric: row_count
+    control_file: datasets/synthetic/control_totals.json
+    threshold: 0.05
+    owner: platform-data-eng
+    rationale: Silver row count within 5% of source control total after quarantine expectation
+    runbook: docs/runbooks/RB-RECON-001.md
+
+  - rule_id: SL_SALES_VOL_001
+    table: silver.sales
+    rule_type: volume_variance
+    severity: blocking
+    min_rows: 1
+    max_rows: 5000000
+    owner: platform-data-eng
+    rationale: Non-empty sales fact at silver
+    runbook: docs/runbooks/RB-VOL-001.md
+
+  - rule_id: SL_SALES_SCHEMA_001
+    table: silver.sales
+    rule_type: schema_conformance
+    severity: blocking
+    expected_columns:
+      - order_id
+      - line_number
+      - store_nk
+      - product_nk
+      - net_amount_usd
+      - quantity
+    owner: platform-data-eng
+    rationale: Silver sales contract
+    runbook: docs/runbooks/RB-SCHEMA-001.md
+
+  - rule_id: SL_SALES_FRESH_001
+    table: silver.sales
+    rule_type: freshness
+    severity: warning
+    columns: [updated_at_utc]
+    threshold: 2
+    synthetic_ok: true
+    owner: platform-data-eng
+    rationale: Sales freshness
+    runbook: docs/runbooks/RB-FRESH-001.md
+
+  - rule_id: SL_SALES_DIST_001
+    table: silver.sales
+    rule_type: distribution_drift
+    severity: warning
+    columns: [promotion_id]
+    threshold: 0.95
+    owner: platform-data-eng
+    rationale: Promotion null rate should not exceed 95%
+    runbook: docs/runbooks/RB-DIST-001.md
+
+  - rule_id: SL_STORE_UNIQ_001
+    table: silver.store
+    rule_type: uniqueness
+    severity: blocking
+    columns: [surrogate_key]
+    owner: platform-data-eng
+    rationale: Surrogate keys unique
+    runbook: docs/runbooks/RB-UNIQ-001.md
+
+  - rule_id: SL_PROD_DUP_001
+    table: silver.product
+    rule_type: duplicate_detection
+    severity: warning
+    columns: [product_nk]
+    owner: platform-data-eng
+    rationale: Detect duplicate product natural keys in current set
+    runbook: docs/runbooks/RB-DUP-001.md

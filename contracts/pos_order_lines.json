@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "required": [
+    "order_id", "line_number", "store_id", "sku", "customer_id",
+    "order_date", "quantity", "gross_amount", "discount_amount",
+    "net_amount", "cost_amount", "currency_code", "channel_code", "updated_at_utc"
+  ],
+  "properties": {
+    "order_id": {"type": "string"},
+    "line_number": {"type": "integer"},
+    "store_id": {"type": "string"},
+    "sku": {"type": ["string", "null"]},
+    "customer_id": {"type": "string"},
+    "order_date": {"type": "string"},
+    "ship_date": {"type": ["string", "null"]},
+    "quantity": {"type": "number"},
+    "gross_amount": {"type": "number"},
+    "discount_amount": {"type": "number"},
+    "net_amount": {"type": "number"},
+    "cost_amount": {"type": "number"},
+    "currency_code": {"type": "string"},
+    "channel_code": {"type": "string"},
+    "promotion_id": {"type": ["string", "null"]},
+    "updated_at_utc": {"type": "string"}
+  }
+}

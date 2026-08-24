@@ -1,0 +1,2 @@
+order_id,line_number,store_id,product_sku,customer_id,order_date,ship_date,quantity,gross_amount,discount_amount,net_amount,cost_amount,currency_code,channel_code,promotion_id,updated_at_utc,extra_column
+ORD-DRIFT,1,S001,SKU-0001,C00001,2024-06-01,2024-06-02,three,10,0,10,4,USD,POS,,2024-06-01T00:00:00Z,drift

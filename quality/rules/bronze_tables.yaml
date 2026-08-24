@@ -1,0 +1,66 @@
+rules:
+  - rule_id: BR_ORD_SCHEMA_001
+    table: bronze.br_order_lines
+    rule_type: schema_conformance
+    severity: blocking
+    expected_columns:
+      - order_id
+      - line_number
+      - store_id
+      - sku
+      - quantity
+      - net_amount
+      - _batch_id
+      - _row_hash
+      - _ingested_at_utc
+    owner: platform-data-eng
+    rationale: Bronze landing must match declared contract columns
+    runbook: docs/runbooks/RB-SCHEMA-001.md
+
+  - rule_id: BR_ORD_VOL_001
+    table: bronze.br_order_lines
+    rule_type: volume_variance
+    severity: blocking
+    min_rows: 1
+    max_rows: 5000000
+    owner: platform-data-eng
+    rationale: Empty or absurd volumes indicate feed failure
+    runbook: docs/runbooks/RB-VOL-001.md
+
+  - rule_id: BR_ORD_FRESH_001
+    table: bronze.br_order_lines
+    rule_type: freshness
+    severity: warning
+    columns: [_ingested_at_utc]
+    threshold: 2
+    synthetic_ok: true
+    owner: platform-data-eng
+    rationale: Ingestion freshness within SLO
+    runbook: docs/runbooks/RB-FRESH-001.md
+
+  - rule_id: BR_STORE_SCHEMA_001
+    table: bronze.br_stores
+    rule_type: schema_conformance
+    severity: blocking
+    expected_columns: [store_id, store_name, region_code, _row_hash]
+    owner: platform-data-eng
+    rationale: Store feed contract
+    runbook: docs/runbooks/RB-SCHEMA-001.md
+
+  - rule_id: BR_PROD_SCHEMA_001
+    table: bronze.br_products
+    rule_type: schema_conformance
+    severity: blocking
+    expected_columns: [sku, product_name, category, _row_hash]
+    owner: platform-data-eng
+    rationale: Product feed contract
+    runbook: docs/runbooks/RB-SCHEMA-001.md
+
+  - rule_id: BR_CUST_SCHEMA_001
+    table: bronze.br_customers
+    rule_type: schema_conformance
+    severity: blocking
+    expected_columns: [customer_id, region_code, _row_hash]
+    owner: platform-data-eng
+    rationale: Customer feed contract
+    runbook: docs/runbooks/RB-SCHEMA-001.md

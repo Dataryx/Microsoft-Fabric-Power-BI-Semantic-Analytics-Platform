@@ -1,0 +1,34 @@
+{
+  "rules": [
+    {
+      "id": "NO_IMPLICIT_MEASURES",
+      "description": "Model must discourage implicit measures",
+      "severity": "error"
+    },
+    {
+      "id": "MEASURES_HAVE_DESCRIPTION",
+      "description": "Every measure must have a description",
+      "severity": "error"
+    },
+    {
+      "id": "MEASURES_HAVE_FORMAT",
+      "description": "Every measure must have a format string",
+      "severity": "error"
+    },
+    {
+      "id": "HIDE_KEYS",
+      "description": "Key and technical columns must be hidden",
+      "severity": "error"
+    },
+    {
+      "id": "NO_BIDIRECTIONAL_DEFAULT",
+      "description": "Relationships must be single-direction unless ADR justifies",
+      "severity": "warning"
+    },
+    {
+      "id": "USE_DIVIDE",
+      "description": "Prefer DIVIDE over / in measure expressions",
+      "severity": "error"
+    }
+  ]
+}

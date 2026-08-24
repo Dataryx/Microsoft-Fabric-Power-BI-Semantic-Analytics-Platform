@@ -1,0 +1,39 @@
+table Inventory
+	description: Inventory snapshot fact. Semi-additive quantity measures.
+
+	column inventory_key
+		dataType: int64
+		isHidden
+		sourceColumn: inventory_key
+
+	column store_key
+		dataType: int64
+		isHidden
+		sourceColumn: store_key
+
+	column product_key
+		dataType: int64
+		isHidden
+		sourceColumn: product_key
+
+	column snapshot_date_key
+		dataType: int64
+		isHidden
+		sourceColumn: snapshot_date_key
+
+	column quantity_on_hand
+		dataType: int64
+		isHidden
+		sourceColumn: quantity_on_hand
+
+	column quantity_in_transit
+		dataType: int64
+		isHidden
+		sourceColumn: quantity_in_transit
+
+	partition Inventory = entity
+		mode: directLake
+		source:
+			entityName: fact_inventory_snapshot
+			schemaName: gold
+			expressionSource: DirectLakeSource

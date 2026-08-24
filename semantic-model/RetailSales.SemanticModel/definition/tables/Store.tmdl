@@ -1,0 +1,46 @@
+table Store
+	lineageTag: 22222222-2222-2222-2222-222222222222
+	description: Store dimension (SCD hybrid). Unknown member store_key = -1.
+
+	column store_key
+		dataType: int64
+		isHidden
+		isKey
+		sourceColumn: store_key
+
+	column store_nk
+		dataType: string
+		isHidden
+		sourceColumn: store_nk
+
+	column 'Store Name'
+		dataType: string
+		sourceColumn: store_name
+		description: Retail store display name
+		dataCategory: Place
+
+	column 'Region Code'
+		dataType: string
+		sourceColumn: region_code
+		description: Sales region used for RLS
+
+	column 'Store Type'
+		dataType: string
+		sourceColumn: store_type
+
+	column City
+		dataType: string
+		sourceColumn: city
+		dataCategory: City
+
+	column is_current
+		dataType: boolean
+		isHidden
+		sourceColumn: is_current
+
+	partition Store = entity
+		mode: directLake
+		source:
+			entityName: dim_store
+			schemaName: gold
+			expressionSource: DirectLakeSource

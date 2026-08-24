@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "name": "Self-Service Exploration",
+  "description": "Field-parameter driven exploration for analysts",
+  "dataset": "RetailSales",
+  "fieldParameters": {
+    "Dimension Slicer": ["Store.Region Code", "Product.Category", "Customer.Customer Segment", "Sales Channel.Channel Name"],
+    "Measure Slicer": ["Net Sales", "Units Sold", "Margin %", "Discount Rate"]
+  },
+  "pages": [
+    {
+      "name": "Explore",
+      "visuals": [
+        { "type": "barChart", "axis": "Dimension Slicer", "measure": "Measure Slicer" }
+      ]
+    }
+  ],
+  "implicitMeasures": false,
+  "accessibility": {
+    "tabOrderDefined": true,
+    "altTextRequired": true,
+    "contrastChecked": true,
+    "noColorOnlyEncoding": true
+  }
+}

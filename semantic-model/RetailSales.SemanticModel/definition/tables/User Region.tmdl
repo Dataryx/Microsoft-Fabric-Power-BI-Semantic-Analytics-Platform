@@ -1,0 +1,19 @@
+table 'User Region'
+	description: Bridge of users to region codes for RLS
+
+	column user_key
+		dataType: int64
+		isHidden
+		sourceColumn: user_key
+
+	column region_code
+		dataType: string
+		isHidden
+		sourceColumn: region_code
+
+	partition 'User Region' = entity
+		mode: directLake
+		source:
+			entityName: bridge_user_region
+			schemaName: gold
+			expressionSource: DirectLakeSource

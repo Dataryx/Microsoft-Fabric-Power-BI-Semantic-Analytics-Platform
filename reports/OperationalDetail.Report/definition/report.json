@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "name": "Operational Detail",
+  "description": "Store/SKU operational detail with drill-through",
+  "dataset": "RetailSales",
+  "performanceBudget": { "p95PageRenderMs": 3000, "maxVisualQueryMs": 5000 },
+  "accessibility": {
+    "tabOrderDefined": true,
+    "altTextRequired": true,
+    "contrastChecked": true,
+    "noColorOnlyEncoding": true
+  },
+  "pages": [
+    {
+      "name": "Store Performance",
+      "visuals": [
+        { "type": "matrix", "rows": ["Store.Store Name", "Product.Category"], "measures": ["Net Sales", "Units Sold", "Margin %"] }
+      ],
+      "drillThrough": { "to": "SKU Detail", "filters": ["Store.Store Name", "Product.Product Name"] }
+    },
+    {
+      "name": "SKU Detail",
+      "visuals": [
+        { "type": "table", "columns": ["Product.Product Name", "Net Sales", "Units Sold", "On Hand Qty"] }
+      ]
+    }
+  ],
+  "crossReportDrillThrough": {
+    "targetReport": "Executive Overview",
+    "page": "Overview"
+  },
+  "implicitMeasures": false
+}

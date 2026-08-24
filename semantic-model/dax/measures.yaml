@@ -1,0 +1,74 @@
+measures:
+  - name: Net Sales
+    table: Sales
+    dax: "SUM ( Sales[net_amount_usd] )"
+    format: "$#,##0.00"
+    folder: Sales\\Base
+    description: Sum of net sales in USD (gross minus discount). Additive.
+    sql_equiv: "SELECT COALESCE(SUM(net_amount_usd),0) FROM gold.fact_sales"
+
+  - name: Gross Sales
+    table: Sales
+    dax: "SUM ( Sales[gross_amount_usd] )"
+    format: "$#,##0.00"
+    folder: Sales\\Base
+    description: Sum of gross sales in USD before discount. Additive.
+    sql_equiv: "SELECT COALESCE(SUM(gross_amount_usd),0) FROM gold.fact_sales"
+
+  - name: Units Sold
+    table: Sales
+    dax: "SUM ( Sales[quantity] )"
+    format: "#,##0"
+    folder: Sales\\Base
+    description: Units sold. Additive.
+    sql_equiv: "SELECT COALESCE(SUM(quantity),0) FROM gold.fact_sales"
+
+  - name: Order Count
+    table: Sales
+    dax: "DISTINCTCOUNT ( Sales[order_id] )"
+    format: "#,##0"
+    folder: Sales\\Base
+    description: Distinct orders.
+    sql_equiv: "SELECT COUNT(DISTINCT order_id) FROM gold.fact_sales"
+
+  - name: Cost Amount
+    table: Sales
+    dax: "SUM ( Sales[cost_amount_usd] )"
+    format: "$#,##0.00"
+    folder: Sales\\Restricted
+    description: Product cost in USD. OLS restricted.
+    ols_restricted: true
+    sql_equiv: "SELECT COALESCE(SUM(cost_amount_usd),0) FROM gold.fact_sales"
+
+  - name: Margin Amount
+    table: Sales
+    dax: "SUM ( Sales[margin_amount_usd] )"
+    format: "$#,##0.00"
+    folder: Sales\\Restricted
+    description: Net sales minus cost. OLS restricted.
+    ols_restricted: true
+    sql_equiv: "SELECT COALESCE(SUM(margin_amount_usd),0) FROM gold.fact_sales"
+
+  - name: Margin %
+    table: Sales
+    dax: "DIVIDE ( [Margin Amount], [Net Sales] )"
+    format: "0.0%"
+    folder: Sales\\Ratios
+    description: Margin amount divided by net sales. Divide-safe.
+    sql_equiv: "SELECT CASE WHEN SUM(net_amount_usd)=0 THEN NULL ELSE SUM(margin_amount_usd)/SUM(net_amount_usd) END FROM gold.fact_sales"
+
+  - name: Discount Rate
+    table: Sales
+    dax: "DIVIDE ( [Discount Amount], [Gross Sales] )"
+    format: "0.0%"
+    folder: Sales\\Ratios
+    description: Discount as a share of gross sales.
+    sql_equiv: "SELECT CASE WHEN SUM(gross_amount_usd)=0 THEN NULL ELSE SUM(discount_amount_usd)/SUM(gross_amount_usd) END FROM gold.fact_sales"
+
+  - name: Resolution Rate %
+    table: Support
+    dax: "DIVIDE ( [Tickets Resolved Within SLA], [Tickets Due In Period] )"
+    format: "0.0%"
+    folder: Support\\KPIs
+    description: Tickets resolved within SLA / tickets due in period.
+    sql_equiv: "support_kpi"

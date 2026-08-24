@@ -1,0 +1,46 @@
+relationship Sales_Store
+	fromColumn: Sales.store_key
+	toColumn: Store.store_key
+
+relationship Sales_Product
+	fromColumn: Sales.product_key
+	toColumn: Product.product_key
+
+relationship Sales_Customer
+	fromColumn: Sales.customer_key
+	toColumn: Customer.customer_key
+
+relationship Sales_OrderDate
+	fromColumn: Sales.order_date_key
+	toColumn: 'Order Date'.date_key
+
+relationship Sales_Channel
+	fromColumn: Sales.channel_key
+	toColumn: 'Sales Channel'.channel_key
+
+relationship Sales_Promotion
+	fromColumn: Sales.promotion_key
+	toColumn: Promotion.promotion_key
+
+relationship Inventory_Store
+	fromColumn: Inventory.store_key
+	toColumn: Store.store_key
+
+relationship Inventory_Product
+	fromColumn: Inventory.product_key
+	toColumn: Product.product_key
+
+relationship Inventory_Date
+	fromColumn: Inventory.snapshot_date_key
+	toColumn: 'Order Date'.date_key
+
+relationship UserRegion_User
+	fromColumn: 'User Region'.user_key
+	toColumn: 'Security User'.user_key
+
+relationship UserRegion_Store
+	/// Bridge filters Store by region for RLS; single-direction from bridge to store attributes via region_code match in role filter
+	fromColumn: 'User Region'.region_code
+	toColumn: Store.region_code
+	joinOnDateBehavior: dateAndIntegerIds
+	crossFilteringBehavior: oneDirection

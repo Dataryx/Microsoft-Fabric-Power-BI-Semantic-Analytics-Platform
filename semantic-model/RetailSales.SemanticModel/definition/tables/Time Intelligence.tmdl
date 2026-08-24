@@ -1,0 +1,14 @@
+table 'Time Intelligence'
+	description: Calculation group for time intelligence (YTD/QTD/MTD/PY). Prefer this over duplicated measures where supported.
+
+	calculationGroup
+		calculationItem Current =
+				SELECTEDMEASURE ()
+		calculationItem YTD =
+				CALCULATE ( SELECTEDMEASURE (), DATESYTD ( 'Order Date'[Date] ) )
+		calculationItem QTD =
+				CALCULATE ( SELECTEDMEASURE (), DATESQTD ( 'Order Date'[Date] ) )
+		calculationItem MTD =
+				CALCULATE ( SELECTEDMEASURE (), DATESMTD ( 'Order Date'[Date] ) )
+		calculationItem 'Prior Year' =
+				CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( 'Order Date'[Date] ) )

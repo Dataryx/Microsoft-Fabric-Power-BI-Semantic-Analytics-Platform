@@ -1,0 +1,23 @@
+table Promotion
+	description: Promotion dimension
+
+	column promotion_key
+		dataType: int64
+		isHidden
+		isKey
+		sourceColumn: promotion_key
+
+	column 'Promotion Name'
+		dataType: string
+		sourceColumn: promotion_name
+
+	column 'Promotion Type'
+		dataType: string
+		sourceColumn: promotion_type
+
+	partition Promotion = entity
+		mode: directLake
+		source:
+			entityName: dim_promotion
+			schemaName: gold
+			expressionSource: DirectLakeSource

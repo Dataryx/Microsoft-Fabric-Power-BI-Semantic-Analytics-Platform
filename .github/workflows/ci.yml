@@ -22,6 +22,8 @@ jobs:
           python -m ruff format --check src scripts quality support tests fabric
       - name: Validate quality catalog
         run: python -m quality.engine.validate_catalog
+      - name: BPA
+        run: python semantic-model/bpa/validate_bpa.py
       - name: Bootstrap local
         run: python scripts/bootstrap_env.py --env dev
       - name: Tests

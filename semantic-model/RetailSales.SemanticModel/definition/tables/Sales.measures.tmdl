@@ -1,0 +1,116 @@
+/// DAX measure library — base, time intelligence, ratios, semi-additive
+/// Expressions also mirrored in semantic-model/dax/measures.yaml for unit tests
+
+measure 'Net Sales' =
+		SUM ( Sales[net_amount_usd] )
+	formatString: $#,##0.00
+	displayFolder: Sales\\Base
+	description: Sum of net sales in USD (gross minus discount). Additive.
+
+measure 'Gross Sales' =
+		SUM ( Sales[gross_amount_usd] )
+	formatString: $#,##0.00
+	displayFolder: Sales\\Base
+	description: Sum of gross sales in USD before discount. Additive.
+
+measure 'Discount Amount' =
+		SUM ( Sales[discount_amount_usd] )
+	formatString: $#,##0.00
+	displayFolder: Sales\\Base
+	description: Total discount amount in USD. Additive.
+
+measure 'Units Sold' =
+		SUM ( Sales[quantity] )
+	formatString: #,##0
+	displayFolder: Sales\\Base
+	description: Units sold. Additive.
+
+measure 'Order Count' =
+		DISTINCTCOUNT ( Sales[order_id] )
+	formatString: #,##0
+	displayFolder: Sales\\Base
+	description: Distinct orders. Non-additive across product when lines share orders.
+
+measure 'Cost Amount' =
+		SUM ( Sales[cost_amount_usd] )
+	formatString: $#,##0.00
+	displayFolder: Sales\\Restricted
+	description: Product cost in USD. OLS restricted for Store Associate.
+	annotation OLS_Restricted = true
+
+measure 'Margin Amount' =
+		SUM ( Sales[margin_amount_usd] )
+	formatString: $#,##0.00
+	displayFolder: Sales\\Restricted
+	description: Net sales minus cost. OLS restricted for Store Associate.
+	annotation OLS_Restricted = true
+
+measure 'Margin %' =
+		VAR Net = [Net Sales]
+		VAR Margin = [Margin Amount]
+		RETURN DIVIDE ( Margin, Net )
+	formatString: 0.0%
+	displayFolder: Sales\\Ratios
+	description: Margin amount divided by net sales. Divide-safe.
+
+measure 'Discount Rate' =
+		DIVIDE ( [Discount Amount], [Gross Sales] )
+	formatString: 0.0%
+	displayFolder: Sales\\Ratios
+	description: Discount as a share of gross sales.
+
+measure 'Net Sales YTD' =
+		TOTALYTD ( [Net Sales], 'Order Date'[Date] )
+	formatString: $#,##0.00
+	displayFolder: Sales\\Time Intelligence
+	description: Year-to-date net sales.
+
+measure 'Net Sales QTD' =
+		TOTALQTD ( [Net Sales], 'Order Date'[Date] )
+	formatString: $#,##0.00
+	displayFolder: Sales\\Time Intelligence
+	description: Quarter-to-date net sales.
+
+measure 'Net Sales MTD' =
+		TOTALMTD ( [Net Sales], 'Order Date'[Date] )
+	formatString: $#,##0.00
+	displayFolder: Sales\\Time Intelligence
+	description: Month-to-date net sales.
+
+measure 'Net Sales Prior Year' =
+		CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( 'Order Date'[Date] ) )
+	formatString: $#,##0.00
+	displayFolder: Sales\\Time Intelligence
+	description: Net sales for the parallel period last year.
+
+measure 'Net Sales YoY %' =
+		VAR Curr = [Net Sales]
+		VAR Prev = [Net Sales Prior Year]
+		RETURN DIVIDE ( Curr - Prev, Prev )
+	formatString: 0.0%
+	displayFolder: Sales\\Time Intelligence
+	description: Year-over-year change in net sales.
+
+measure 'Net Sales Rolling 7D' =
+		CALCULATE (
+			[Net Sales],
+			DATESINPERIOD ( 'Order Date'[Date], MAX ( 'Order Date'[Date] ), -7, DAY )
+		)
+	formatString: $#,##0.00
+	displayFolder: Sales\\Time Intelligence
+	description: Rolling 7-day net sales ending at selected date.
+
+measure 'On Hand Qty' =
+		CALCULATE (
+			SUM ( Inventory[quantity_on_hand] ),
+			LASTDATE ( 'Order Date'[Date] )
+		)
+	formatString: #,##0
+	displayFolder: Inventory\\Semi-Additive
+	description: Semi-additive on-hand quantity (last date in filter context).
+
+measure 'Resolution Rate %' =
+		DIVIDE ( [Tickets Resolved Within SLA], [Tickets Due In Period] )
+	formatString: 0.0%
+	displayFolder: Support\\KPIs
+	description: Tickets resolved within SLA divided by tickets due in period.

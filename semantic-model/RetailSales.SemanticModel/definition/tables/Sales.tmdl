@@ -1,0 +1,96 @@
+table Sales
+	lineageTag: 11111111-1111-1111-1111-111111111111
+	description: Sales fact at order-line grain. One row per order_id + line_number.
+
+	column sales_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: sales_key
+		description: Surrogate key for the sales line
+
+	column order_id
+		dataType: string
+		isHidden
+		sourceColumn: order_id
+
+	column line_number
+		dataType: int64
+		isHidden
+		sourceColumn: line_number
+
+	column store_key
+		dataType: int64
+		isHidden
+		sourceColumn: store_key
+
+	column product_key
+		dataType: int64
+		isHidden
+		sourceColumn: product_key
+
+	column customer_key
+		dataType: int64
+		isHidden
+		sourceColumn: customer_key
+
+	column promotion_key
+		dataType: int64
+		isHidden
+		sourceColumn: promotion_key
+
+	column channel_key
+		dataType: int64
+		isHidden
+		sourceColumn: channel_key
+
+	column order_date_key
+		dataType: int64
+		isHidden
+		sourceColumn: order_date_key
+
+	column ship_date_key
+		dataType: int64
+		isHidden
+		sourceColumn: ship_date_key
+
+	column quantity
+		dataType: int64
+		isHidden
+		sourceColumn: quantity
+		description: Units sold (base column; use measures)
+
+	column gross_amount_usd
+		dataType: double
+		isHidden
+		sourceColumn: gross_amount_usd
+
+	column discount_amount_usd
+		dataType: double
+		isHidden
+		sourceColumn: discount_amount_usd
+
+	column net_amount_usd
+		dataType: double
+		isHidden
+		sourceColumn: net_amount_usd
+
+	column cost_amount_usd
+		dataType: double
+		isHidden
+		sourceColumn: cost_amount_usd
+
+	column margin_amount_usd
+		dataType: double
+		isHidden
+		sourceColumn: margin_amount_usd
+
+	partition Sales = entity
+		mode: directLake
+		source:
+			entityName: fact_sales
+			schemaName: gold
+			expressionSource: DirectLakeSource
+
+	annotation SummarizationSetBy = Automatic

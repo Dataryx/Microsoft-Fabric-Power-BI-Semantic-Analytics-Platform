@@ -1,0 +1,20 @@
+{
+  "roles": {
+    "Executive": {
+      "rls": "none",
+      "ols_hidden_measures": []
+    },
+    "Regional Manager": {
+      "rls": "region_via_bridge_user_region",
+      "ols_hidden_measures": []
+    },
+    "Store Associate": {
+      "rls": "region_via_bridge_user_region",
+      "ols_hidden_measures": ["Cost Amount", "Margin Amount", "Margin %"]
+    },
+    "Analyst": {
+      "rls": "none",
+      "ols_hidden_measures": []
+    }
+  }
+}

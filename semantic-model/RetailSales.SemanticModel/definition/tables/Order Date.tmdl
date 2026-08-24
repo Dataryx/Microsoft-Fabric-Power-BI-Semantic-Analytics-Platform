@@ -1,0 +1,53 @@
+table 'Order Date'
+	description: Role-playing date dimension (order date). Seeded 2018-2030.
+
+	column date_key
+		dataType: int64
+		isHidden
+		isKey
+		sourceColumn: date_key
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		sourceColumn: date_utc
+		dataCategory: Date
+
+	column Year
+		dataType: int64
+		sourceColumn: year
+
+	column Quarter
+		dataType: int64
+		sourceColumn: quarter
+
+	column Month
+		dataType: int64
+		isHidden
+		sourceColumn: month
+
+	column 'Month Name'
+		dataType: string
+		sourceColumn: month_name
+		sortByColumn: Month
+
+	column 'Day Name'
+		dataType: string
+		sourceColumn: day_name
+
+	hierarchy 'Calendar'
+		level Year
+			column: Year
+		level Quarter
+			column: Quarter
+		level 'Month Name'
+			column: 'Month Name'
+		level Date
+			column: Date
+
+	partition 'Order Date' = entity
+		mode: directLake
+		source:
+			entityName: dim_date
+			schemaName: gold
+			expressionSource: DirectLakeSource

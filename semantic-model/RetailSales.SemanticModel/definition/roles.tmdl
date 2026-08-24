@@ -1,0 +1,39 @@
+role Executive
+	modelPermission: read
+	/// Full access across regions
+
+role 'Regional Manager'
+	modelPermission: read
+
+	tablePermission Store =
+			PATHCONTAINS (
+				CONCATENATEX (
+					CALCULATETABLE (
+						'User Region',
+						'Security User'[user_upn] = USERPRINCIPALNAME ()
+					),
+					'User Region'[region_code],
+					"|"
+				),
+				Store[Region Code]
+			)
+			|| Store[store_key] = -1
+
+role 'Store Associate'
+	modelPermission: read
+
+	tablePermission Store =
+			PATHCONTAINS (
+				CONCATENATEX (
+					CALCULATETABLE (
+						'User Region',
+						'Security User'[user_upn] = USERPRINCIPALNAME ()
+					),
+					'User Region'[region_code],
+					"|"
+				),
+				Store[Region Code]
+			)
+			|| Store[store_key] = -1
+
+	/// OLS: hide restricted measures via perspective/OLS metadata (see roles/ols.json)

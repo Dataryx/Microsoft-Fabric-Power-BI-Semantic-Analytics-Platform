@@ -1,0 +1,21 @@
+{
+  "version": "1.0",
+  "name": "Support Operations",
+  "description": "Resolution rate vs 95% target, breaches, workload, recurring failures",
+  "dataset": "PlatformObservability",
+  "pages": [
+    {
+      "name": "SLA Performance",
+      "visuals": [
+        { "type": "card", "measure": "Resolution Rate %", "targetLine": 0.95 },
+        { "type": "lineChart", "measure": "Resolution Rate %", "axis": "date", "referenceLine": 0.95 },
+        { "type": "lineChart", "measure": "Resolution Rate %", "axis": "date", "referenceLine": 0.96, "title": "Early-warning 96%" },
+        { "type": "table", "title": "SLA Breaches", "drillThrough": true },
+        { "type": "barChart", "measure": "Ticket Count", "axis": "assignee" },
+        { "type": "barChart", "measure": "Ticket Count", "axis": "recurrence_key", "title": "Recurring Failures" }
+      ]
+    }
+  ],
+  "kpis": ["Resolution Rate %", "MTTA", "MTTR", "Reopen Rate", "Escalation Rate"],
+  "implicitMeasures": false
+}

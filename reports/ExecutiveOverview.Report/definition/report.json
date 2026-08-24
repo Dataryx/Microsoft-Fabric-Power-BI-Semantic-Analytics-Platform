@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "name": "Executive Overview",
+  "description": "Headline KPIs and trend context for executives",
+  "dataset": "RetailSales",
+  "performanceBudget": { "p95PageRenderMs": 3000, "maxVisualQueryMs": 5000 },
+  "accessibility": {
+    "tabOrderDefined": true,
+    "altTextRequired": true,
+    "contrastChecked": true,
+    "noColorOnlyEncoding": true
+  },
+  "pages": [
+    {
+      "name": "Overview",
+      "visuals": [
+        { "type": "card", "measure": "Net Sales", "title": "Net Sales" },
+        { "type": "card", "measure": "Margin %", "title": "Margin %" },
+        { "type": "card", "measure": "Units Sold", "title": "Units Sold" },
+        { "type": "lineChart", "measure": "Net Sales", "axis": "Order Date.Date", "title": "Net Sales Trend" },
+        { "type": "barChart", "measure": "Net Sales", "axis": "Store.Region Code", "title": "Sales by Region" }
+      ]
+    }
+  ],
+  "implicitMeasures": false
+}

@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "name": "Data Quality & Reliability",
+  "description": "Gate status, quality score, quarantine aging, freshness, reconciliation, error-budget burndown",
+  "dataset": "PlatformObservability",
+  "pages": [
+    {
+      "name": "Gate Status",
+      "visuals": [
+        { "type": "matrix", "rows": ["gate_name", "layer"], "measures": ["Gate Pass Rate", "Blocking Failures"] },
+        { "type": "lineChart", "measure": "Quality Score", "axis": "date", "title": "Quality Score Trend" },
+        { "type": "table", "title": "Top Failing Rules", "columns": ["rule_id", "failures", "severity"] },
+        { "type": "stackedBar", "title": "Quarantine Aging", "measure": "Quarantine Rows", "axis": "age_bucket" },
+        { "type": "card", "measure": "Error Budget Remaining %" }
+      ]
+    }
+  ],
+  "qualitySla": {
+    "completeness_pct": 99.5,
+    "freshness_hours": 2,
+    "reconciliation_variance_pct": 0.1
+  },
+  "implicitMeasures": false
+}

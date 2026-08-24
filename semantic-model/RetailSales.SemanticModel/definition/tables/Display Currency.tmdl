@@ -1,0 +1,11 @@
+table 'Display Currency'
+	description: Calculation group for display currency switching (facts stored in USD).
+
+	calculationGroup
+		calculationItem USD =
+				SELECTEDMEASURE ()
+		calculationItem CAD =
+				SELECTEDMEASURE () * 1.35
+			description: Approximate display conversion for demo; live uses daily FX
+		calculationItem EUR =
+				SELECTEDMEASURE () * 0.92

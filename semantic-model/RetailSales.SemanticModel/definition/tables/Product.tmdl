@@ -1,0 +1,50 @@
+table Product
+	description: Product dimension (SCD2). Unknown member product_key = -1.
+
+	column product_key
+		dataType: int64
+		isHidden
+		isKey
+		sourceColumn: product_key
+
+	column product_nk
+		dataType: string
+		isHidden
+		sourceColumn: product_nk
+
+	column 'Product Name'
+		dataType: string
+		sourceColumn: product_name
+		description: Product display name
+
+	column Category
+		dataType: string
+		sourceColumn: category
+
+	column Subcategory
+		dataType: string
+		sourceColumn: subcategory
+
+	column Brand
+		dataType: string
+		sourceColumn: brand
+
+	column is_current
+		dataType: boolean
+		isHidden
+		sourceColumn: is_current
+
+	hierarchy 'Product Hierarchy'
+		level Category
+			column: Category
+		level Subcategory
+			column: Subcategory
+		level 'Product Name'
+			column: 'Product Name'
+
+	partition Product = entity
+		mode: directLake
+		source:
+			entityName: dim_product
+			schemaName: gold
+			expressionSource: DirectLakeSource

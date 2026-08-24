@@ -1,0 +1,27 @@
+# Lineage (source → measure)
+
+```yaml
+lineage:
+  - source: pos.order_lines.net_amount
+    bronze: bronze.br_order_lines.net_amount
+    silver: silver.sales.net_amount_usd
+    gold: gold.fact_sales.net_amount_usd
+    measure: Net Sales
+  - source: pos.order_lines.quantity
+    bronze: bronze.br_order_lines.quantity
+    silver: silver.sales.quantity
+    gold: gold.fact_sales.quantity
+    measure: Units Sold
+  - source: pos.order_lines.cost_amount
+    bronze: bronze.br_order_lines.cost_amount
+    silver: silver.sales.cost_amount_usd
+    gold: gold.fact_sales.cost_amount_usd
+    measure: Cost Amount
+  - source: pos.order_lines.gross_amount + discount_amount
+    silver: derived margin_amount_usd
+    gold: gold.fact_sales.margin_amount_usd
+    measure: Margin Amount
+  - source: erp.inventory.quantity_on_hand
+    gold: gold.fact_inventory_snapshot.quantity_on_hand
+    measure: On Hand Qty
+```

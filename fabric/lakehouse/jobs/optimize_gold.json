@@ -1,0 +1,9 @@
+{
+  "name": "optimize_gold_weekly",
+  "schedule": "0 5 * * 0",
+  "tables": ["gold.fact_sales", "gold.fact_inventory_snapshot"],
+  "actions": ["OPTIMIZE", "VACUUM RETAIN 168 HOURS"],
+  "zorder": ["order_date_key", "store_key"],
+  "file_size_target_mb": 128,
+  "justification": "Improve Direct Lake framing and scan pruning at 10x volume"
+}

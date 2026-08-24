@@ -1,0 +1,42 @@
+table Customer
+	description: Customer dimension with PII masked at silver. Unknown member = -1.
+
+	column customer_key
+		dataType: int64
+		isHidden
+		isKey
+		sourceColumn: customer_key
+
+	column customer_nk
+		dataType: string
+		isHidden
+		sourceColumn: customer_nk
+
+	column 'Customer Segment'
+		dataType: string
+		sourceColumn: customer_segment
+
+	column 'Loyalty Tier'
+		dataType: string
+		sourceColumn: loyalty_tier
+
+	column 'Region Code'
+		dataType: string
+		sourceColumn: region_code
+
+	column email_masked
+		dataType: string
+		isHidden
+		sourceColumn: email_masked
+
+	column is_current
+		dataType: boolean
+		isHidden
+		sourceColumn: is_current
+
+	partition Customer = entity
+		mode: directLake
+		source:
+			entityName: dim_customer
+			schemaName: gold
+			expressionSource: DirectLakeSource

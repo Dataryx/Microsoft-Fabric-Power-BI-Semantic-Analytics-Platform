@@ -2,6 +2,6 @@
   "row_count": 150,
   "sum_net_amount": 41779.990000000005,
   "sum_quantity": 370,
-  "generated_at_utc": "2026-08-24T16:10:00.417192+00:00",
+  "generated_at_utc": "2026-08-24T16:21:39.170281+00:00",
   "note": "Deliberately excludes injected defect rows; variance expected if defects not quarantined"
 }
